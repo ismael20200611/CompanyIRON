@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="Kurdish" dir="rtl">
+
+<head>
+    <meta charset="UTF-8"> <!-- Set character encoding -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Make site responsive -->
+    <title>سەرەتا</title> <!-- Page title -->
+
+    <style>
+        /* ====== General Body and Layout ====== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font style */
+            margin: 0; /* Remove default margin */
+            background-color: #ffffffd5; /* Slightly transparent white background */
+            color: #333; /* Default text color */
+            display: flex;
+            flex-direction: column; /* Stack elements vertically */
+            min-height: 100vh; /* Full height */
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            flex-direction: column; /* Stack inside main vertically */
+            align-items: center; /* Center horizontally */
+            padding: 2rem 1rem;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* ====== Header and Footer ====== */
+        header,
+        footer {
+            width: 100%;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+        header {
+            background: linear-gradient(rgba(6, 0, 95, 0.849), rgba(19, 0, 225, 0.89)); /* Blue gradient */
+            padding: 1rem 2rem;
+            border-bottom: 1px solid #fffafa; /* Light border */
+        }
+
+        .company-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        footer {
+            background: linear-gradient(rgba(7, 0, 95, 0.925), rgba(19, 0, 225, 0.89));
+            color: rgb(255, 255, 255);
+            padding: 1.5rem;
+        }
+
+        /* ====== Dropdown Controls ====== */
+        #controls {
+            text-align: center;
+            width: 100%;
+            margin-bottom: 2rem; /* Space below */
+        }
+
+        #category-select {
+            padding: 0.8rem;
+            font-size: 1.1rem;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            cursor: pointer;
+            min-width: 280px;
+        }
+
+        /* ====== Gallery Styling ====== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); /* Responsive columns */
+            gap: 20px; /* Space between items */
+            width: 100%;
+            max-width: 1200px; /* Limit on large screens */
+        }
+
+        .gallery-item {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in; /* Indicate zoom */
+        }
+
+        .item-info {
+            padding: 15px;
+        }
+
+        .item-info h3 {
+            margin: 0 0 10px 0;
+        }
+
+        .item-info p {
+            margin: 0;
+            color: #555;
+        }
+
+        /* ====== Hide Utility ====== */
+        .hidden {
+            display: none;
+        }
+
+        /* ====== Fullscreen Image Viewer ====== */
+        #image-viewer {
+            display: none; /* Hidden by default */
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.85); /* Dark overlay */
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: zoom-out; /* Indicate click to exit */
+        }
+
+        #image-viewer img {
+            max-width: 90%; /* Fit inside screen */
+            max-height: 90%;
+            cursor: grab; /* Drag mode */
+            transition: transform 0.25s ease; /* Smooth zoom/move */
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ====== Header Section ====== -->
+    <header>
+        <div class="company-name">ئاسنگەری ڕانیە</div>
+    </header>
+
+    <!-- ====== Main Section ====== -->
+    <main>
+        <!-- Dropdown Menu for Category Selection -->
+        <div id="controls">
+            <h1>بەرهەمێک دیاری بکە</h1>
+            <select id="category-select">
+                <option value="none" selected>جۆریێک هەڵبژێرە </option>
+                <option value="doors">دەرگا</option>
+                <option value="windows">پەنجەرە</option>
+                <option value="tables">مێز</option>
+                <option value="chairs">کورسی</option>
+            </select>
+        </div>
+
+        <!-- Gallery container -->
+        <div id="album-container" class="gallery-grid hidden">
+            <!-- Images are loaded dynamically here -->
+        </div>
+    </main>
+
+    <!-- ====== Footer Section ====== -->
+    <footer>
+        <p>پەیوەندیمان پێوە بکە: 07501647279</p>
+        <p>ناونیشان: ڕانیە</p>
+    </footer>
+
+    <!-- ====== Fullscreen Image Viewer ====== -->
+    <div id="image-viewer">
+        <img src="" alt="Zoomed Image">
+    </div>
+
+    <!-- ====== JavaScript Code ====== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Product data (category -> array of products)
+            const products = {
+                doors: [
+                    { id: 'D001', name: 'Classic Wooden Door', imageUrl: './img/m.png' },
+                    { id: 'D002', name: 'Modern Glass Door', imageUrl: './img/p.png' },
+                    { id: 'D003', name: 'Modern Glass Door', imageUrl: './img/a.jpg' }
+                ],
+                windows: [
+                    { id: 'W001', name: 'Sliding Glass Window', imageUrl: 'https://via.placeholder.com/300x200.png?text=Sliding+Window' }
+                ],
+                tables: [
+                    { id: 'T001', name: 'Dining Table', imageUrl: 'https://via.placeholder.com/300x200.png?text=Dining+Table' },
+                    { id: 'T002', name: 'Coffee Table', imageUrl: 'https://via.placeholder.com/300x200.png?text=Coffee+Table' }
+                ],
+                chairs: [
+                    { id: 'C001', name: 'Ergonomic Office Chair', imageUrl: 'https://via.placeholder.com/300x200.png?text=Office+Chair' }
+                ]
+            };
+
+            // Get references
+            const categorySelect = document.getElementById('category-select');
+            const albumContainer = document.getElementById('album-container');
+            const viewer = document.getElementById('image-viewer');
+            const viewerImg = viewer.querySelector('img');
+
+            // Variables for drag & zoom
+            let isDragging = false;
+            let startX, startY, translateX = 0, translateY = 0;
+
+            // Function to display products based on category
+            function displayProducts(category) {
+                albumContainer.innerHTML = ''; // Clear old images
+                const items = products[category] || []; // Get products in category
+
+                items.forEach(product => {
+                    // Create gallery item
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'gallery-item';
+                    itemDiv.innerHTML = `
+                        <img src="${product.imageUrl}" alt="${product.name}">
+                        <div class="item-info">
+                            <h3>${product.name}</h3>
+                            <p>کۆد: ${product.id}</p>
+                        </div>
+                    `;
+                    albumContainer.appendChild(itemDiv);
+                });
+            }
+
+            // Event when category changes
+            categorySelect.addEventListener('change', (event) => {
+                const selectedCategory = event.target.value;
+
+                if (selectedCategory === 'none') {
+                    albumContainer.classList.add('hidden'); // Hide gallery
+                } else {
+                    displayProducts(selectedCategory); // Load images
+                    albumContainer.classList.remove('hidden'); // Show gallery
+                }
+            });
+
+            // Event: click an image in gallery → open fullscreen viewer
+            albumContainer.addEventListener('click', (e) => {
+                if (e.target.tagName === 'IMG') {
+                    viewerImg.src = e.target.src; // Set image source
+                    viewer.style.display = 'flex'; // Show viewer
+                    document.body.style.overflow = 'hidden'; // Disable scroll
+                }
+            });
+
+            // Event: click background → close viewer
+            viewer.addEventListener('click', () => {
+                viewer.style.display = 'none'; // Hide viewer
+                document.body.style.overflow = 'auto'; // Enable scroll
+                resetImagePosition(); // Reset zoom and position
+            });
+
+            // Event: start dragging
+            viewerImg.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX - translateX;
+                startY = e.clientY - translateY;
+                viewerImg.style.cursor = 'grabbing';
+            });
+
+            // Event: stop dragging
+            document.addEventListener('mouseup', () => {
+                isDragging = false;
+                viewerImg.style.cursor = 'grab';
+            });
+
+            // Event: move image while dragging
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    translateX = e.clientX - startX;
+                    translateY = e.clientY - startY;
+                    viewerImg.style.transform = `translate(${translateX}px, ${translateY}px) scale(1.5)`;
+                }
+            });
+
+            // Event: click on image → toggle zoom in/out
+            viewerImg.addEventListener('click', (e) => {
+                e.stopPropagation(); // Prevent closing viewer
+                if (viewerImg.style.transform.includes("scale(1.5)")) {
+                    resetImagePosition(); // Zoom out
+                } else {
+                    viewerImg.style.transform = `scale(1.5)`; // Zoom in
+                }
+            });
+
+            // Reset image position & zoom
+            function resetImagePosition() {
+                translateX = 0;
+                translateY = 0;
+                viewerImg.style.transform = `translate(0px, 0px) scale(1)`;
+            }
+        });
+    </script>
+
+</body>
+</html>
